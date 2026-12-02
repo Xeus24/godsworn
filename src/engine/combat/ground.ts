@@ -134,7 +134,10 @@ export function groundTick(b: Battle, x: Combatant): void {
         break;
       case 'holy':
         if (x.types.includes('undead')) hurt(GROUND_RULES.holyBurn, 'burned by blessed ground');
-        else if (x.kind !== 'summon') healTarget(b, x, x, x.maxHp * GROUND_RULES.holyHeal, { label: 'blessed ground' });
+        else if (x.kind !== 'summon') {
+          const isBoss = x.tier === 'miniboss' || x.tier === 'boss' || x.tier === 'worldBoss';
+          healTarget(b, x, x, x.maxHp * GROUND_RULES.holyHeal * (isBoss ? GROUND_RULES.holyBossShare : 1), { label: 'blessed ground' });
+        }
         break;
       default:
         break;

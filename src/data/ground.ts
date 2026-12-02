@@ -51,6 +51,8 @@ export const GROUND_RULES = {
   fireTick: 0.04,
   poisonTick: 0.03,
   holyHeal: 0.03,
+  /** Bosses draw this share of the Blessed Ground heal: a boss whose own holy attacks keep laying it would otherwise outheal a long fight (the Last Light healed 3% of its HP every turn). */
+  holyBossShare: 0.25,
   holyBurn: 0.05,
   bloodSteal: 0.05,
   iceSlowChance: 0.4,

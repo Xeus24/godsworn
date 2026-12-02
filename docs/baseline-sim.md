@@ -145,3 +145,7 @@ Smaller notes: q-wight (L38, 78%) kills inkweaver at 0%, and voidwalker 0% again
 | E | threat 3.5, respite 50, affixes 6/12/18, world bosses 14 | 80 | 63 | 42 | 23 |
 
 A to C used 8 runs per class, D and E 12. D was applied (closest to the target 90 / 75 / 55 / 35 / 20%; E was a little too easy), and a run on the real data reproduces D exactly. Tier 1 is 86% for both. Outlier items 1 and 2 above (rift tiers 15 and 20) are addressed; items 3 to 5 (boss scripts) are not.
+
+## Boss script pass (2026-12-01)
+
+Outlier items 3 to 5 above (q-last-light, Severance Engine, q-nameless) were measured solo. With a companion (`PARTY=1`, as the playtest plays) the Engine is 96%, so it and the Shadow of the Unwritten were left alone. The Last Light went from 41% to 70% (classes at 0%: 21 to 9) and the Nameless One from 79% to 84% (6 to 4): Blessed Ground no longer heals bosses at the full 3% a turn (it let the holy-attacking Last Light outheal the party), the Last Light resists holy 35 instead of 70, and both Twilight finales enrage at turn 75. Details and what remains (support classes under auto-play): `docs/PROGRESSION.md` section 14.

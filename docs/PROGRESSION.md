@@ -68,7 +68,7 @@ Not covered yet (Phase 1 extends it once locks are data): zone entry, class unlo
 | Auto-battle Cleric vs. Seryth win rate about 13% | M | closed: does not reproduce, Cleric wins 100% (Phase 3 baseline) |
 | Rift full clear about 31% at tier 10, about 9% at tier 20 (Phase 3 baseline) | M | closed: rifts retuned (section 13); 60% at tier 10, 20% at tier 20 |
 | Early game too easy (normal encounters 98.8% vs 85-95% target) | M | closed: Phase 3a |
-| Solo class spread (warrior, mage, necromancer, bard 69-73%) | M | open |
+| Solo class spread (warrior, mage, necromancer, bard 69-73%) | M | open: also the cause of the support classes still at 0% against the Last Light (section 14) |
 | Edicts last 20 battles, designed as days | S-M | open |
 | Library studying inventory-only | S-M | open |
 | `PROGRESS.md` Design decisions ends mid-sentence; Phase 17-20 details missing | S | closed: section is complete and phases 17-20 have their own blocks |
@@ -309,3 +309,20 @@ Baseline (Phase 3) found tier 10 at 31% and tier 20 at 10%, with half the classe
 | World bosses can be the Guardian | from tier 10 | from tier 12 |
 
 Full clear, solo benchmark hero at level 60, 48 classes x 12 runs, mean: tier 1 85% to 86%, tier 5 65% to 75%, tier 10 31% to 60%, tier 15 13% to 38%, tier 20 10% to 20%. Classes at 0%: none up to tier 10, 15 of 48 at tier 20 (was 24; with 8 to 12 runs a class near 20% shows 0% by chance). Target was about 90 / 75 / 55 / 35 / 20%; the benchmark hero has no Ascended or Primordial gear, so the top tiers stay hard on purpose. Rewards per tier are unchanged, so the higher tiers are reached more often. Tier 1 stays near 86% because its Guardian is a boss fight. Details and the candidates tried: `docs/baseline-sim.md`.
+
+## 14. Boss script outliers (2026-12-01)
+
+The Phase 3 baseline listed three late bosses with classes at 0%. It measured heroes **solo**; a hero travels with companions (the playtest brings Brother Aldric), so the first step was re-measuring with `PARTY=1 npx tsx scripts/ngBossSweep.ts <classes> 8 <bosses>`. With Aldric the Severance Engine is 96% and the Shadow of the Unwritten 99%; their solo outliers (marshal, whisperknight, voidwalker) were solo artefacts and are left alone. Two bosses were real problems:
+
+| Boss (hero at 80 plus Aldric, 48 classes x 8) | Before | After |
+|---|---|---|
+| The Last Light | 41%, 21 classes at 0% | 70%, 9 at 0% |
+| The Nameless One | 79%, 6 at 0% | 84%, 4 at 0% |
+
+What was wrong, and the fixes:
+- **Blessed Ground healed holy bosses.** Every holy hit has a 40% chance of laying Blessed Ground on the attacker's side, which heals everyone there 3% of max HP per turn. The Last Light attacks with holy damage, so it healed about 4,400 HP every turn and any class under 3% of its HP per turn could never win (a knight dealt 123,000 damage to a 149,000 HP boss and it stayed at 100%). Found by tracing the heal events (`groundTick`). Bosses and minibosses now draw `GROUND_RULES.holyBossShare` (a quarter) of that heal; ordinary enemies and the party are unchanged. This applies to every holy-attacking boss, not only the Last Light.
+- **Holy resistance 70 to 35 on the Last Light.** At 70 the holy callings (cleric, knight, vowknight, celestial, bellwarden) did about a third of their damage.
+- **Enrage at turn 75** on both Twilight finales (`STORY_FINALE_ENRAGE`, as for the main-story finales; they used the default 50, and 200-turn fights ended in a growing damage stack).
+- Tried and dropped: removing its self-shield skill (Harden) changed little; easing its area attacks made the support classes stalemate instead of dying.
+
+Still open (not a boss problem): against the Last Light, cleric, knight, vowknight, celestial, bellwarden, necromancer, marshal, druid and ranger still win 0 times, because auto-play spends nearly every turn on shields and buffs (the cleric took about 50 Power Word: Shields and a handful of attacks in 400 turns) and deals too little damage. That is the solo class spread item. Boss probes used here are throwaway; the sweep with `PARTY=1` is the repeatable measurement.

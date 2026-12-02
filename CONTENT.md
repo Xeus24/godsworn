@@ -1184,7 +1184,7 @@ Generated from the data files by `npm run content:md`.
 | **Erased Knight** | 64 | normal | humanoid, void | front | aggressive | Dark Cleave, Harden | void +40% |
 | **False Herald** | 66 | elite | spirit, void, divine | front | caster | Void Rend, Curse of Ages | void +50%, holy +20%, earth -25% |
 | **The Nameless One** | 80 | boss | spirit, void, divine | front | caster | Corruption Wave, Void Rend, Curse of Ages | void +80%, shadow +40%, holy -20%, earth -25% |
-| **The Last Light** | 80 | boss | spirit, divine | front | caster | Arc Lightning, Curse of Ages, Harden | holy +70%, void -30%, earth -25% |
+| **The Last Light** | 80 | boss | spirit, divine | front | caster | Arc Lightning, Curse of Ages, Harden | holy +35%, void -30%, earth -25% |
 | **Rime, Elder Drake of the Glacier** | 40 | worldBoss | dragon, drake, elder | front | aggressive | Frost Breath, Savage Bite, Grave Chill, Enrage | ice +90%, fire -40%, holy +10% |
 | **Tempest, Elder Drake of the Eye** | 47 | worldBoss | dragon, drake, elder | front | aggressive | Thunderstorm, Savage Bite, Arc Lightning, Enrage | lightning +90%, ice -30% |
 | **Cinder, Elder Drake of the Rift** | 55 | worldBoss | dragon, drake, elder | front | aggressive | Magma Burst, Savage Bite, Tremor, Enrage | fire +90%, ice -40% |
@@ -5421,8 +5421,8 @@ Every miniboss, boss and world boss enrages after 40 of its own turns (miniboss)
 | Aspect of Ordrun (enrages at 80) | - | - |
 | Aspect of Seraphel (enrages at 80) | - | - |
 | Aspect of Mirrin (enrages at 80) | - | - |
-| The Nameless One | 66%: **The Blank Page** (adds False Herald); 33%: **Unwriting** (+25% Damage Bonus) | Unmaking every 5 turns; Doom Mark every 5 turns from phase 2 |
-| The Last Light | 60%: **Ten Voices** (15% more Speed); 30%: **Last Rites** (+25% Damage Bonus) (heals or shields) | Final Judgment every 4 turns |
+| The Nameless One (enrages at 75) | 66%: **The Blank Page** (adds False Herald); 33%: **Unwriting** (+25% Damage Bonus) | Unmaking every 5 turns; Doom Mark every 5 turns from phase 2 |
+| The Last Light (enrages at 75) | 60%: **Ten Voices** (15% more Speed); 30%: **Last Rites** (+25% Damage Bonus) (heals or shields) | Final Judgment every 4 turns |
 | The Tithe-Collector | 50%: **Late Fees** (+20% Damage Bonus) | Crushing Blow every 5 turns |
 | Mother Ninefold | 60%: **The Heads Awake** (+10% Damage Bonus) | Grave Toll every 5 turns |
 | The Cartographer Wyrm | 50%: **New Edition** (+15% Damage Bonus) (heals or shields) | Glacial Tomb every 5 turns |

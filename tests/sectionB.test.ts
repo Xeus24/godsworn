@@ -6,6 +6,7 @@ import { Battle } from '../src/engine/combat/battle';
 import { covenantBegin, linkMult } from '../src/engine/combat/covenant';
 import { maneuver } from '../src/engine/combat/foresight';
 import { groundAfterHit, groundTick } from '../src/engine/combat/ground';
+import { GROUND_RULES } from '../src/data/ground';
 import { advance, perform, startBattle } from '../src/engine/combat/turns';
 import { chooseAction } from '../src/engine/combat/ai';
 import { talk, talkOptions } from '../src/engine/combat/talk';
@@ -94,6 +95,28 @@ describe('Blessed and Cursed Ground (item 7)', () => {
     hero.hp = Math.round(hero.maxHp / 2);
     groundTick(b, hero);
     expect(hero.hp).toBeGreaterThan(Math.round(hero.maxHp / 2));
+  });
+
+  it('a boss draws only a quarter of the Blessed Ground heal, so its own holy attacks cannot outheal a long fight', () => {
+    const { b, foes } = arena();
+    const ordinary = foes[0]!;
+    const boss = foes[1]!;
+    boss.tier = 'boss';
+    ordinary.tier = 'normal';
+    b.ground.push({ kind: 'holy', side: 'enemy', turns: 4 });
+    for (const x of [ordinary, boss]) {
+      x.hp = Math.round(x.maxHp / 2);
+      x.types = ['beast'];
+    }
+    const start = ordinary.hp;
+    expect(boss.maxHp).toBe(ordinary.maxHp);
+    groundTick(b, ordinary);
+    groundTick(b, boss);
+    const healedOrdinary = ordinary.hp - start;
+    const healedBoss = boss.hp - start;
+    expect(healedOrdinary).toBe(Math.round(ordinary.maxHp * GROUND_RULES.holyHeal));
+    expect(healedBoss).toBe(Math.round(boss.maxHp * GROUND_RULES.holyHeal * GROUND_RULES.holyBossShare));
+    expect(healedBoss).toBeLessThan(healedOrdinary);
   });
 });
 
@@ -296,5 +319,19 @@ describe('auto-battle tactics', () => {
     expect(off.kind).toBe('shove');
     b.autoTactics = { mercy: false, maneuvers: false };
     expect(chooseAction(b, party[0]!).kind).not.toBe('shove');
+  });
+});
+
+describe('the Twilight finales (the Last Light and the Nameless One)', () => {
+  const scripts = async () => (await import('../src/data/bestiary/bossScripts')).BOSS_SCRIPTS;
+  it('enrage at turn 75 like the other story finales, not the default 50', async () => {
+    for (const id of ['the-last-light', 'the-nameless-one']) {
+      const sc = (await scripts()).find((x) => x.id === id)!;
+      expect(sc.enrageTurns, id).toBe(75);
+    }
+  });
+
+  it('the Last Light resists holy by no more than 35, so the holy callings can still hurt it', () => {
+    expect(content.enemies.get('the-last-light').resists?.holy).toBeLessThanOrEqual(35);
   });
 });
